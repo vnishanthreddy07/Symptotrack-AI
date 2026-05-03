@@ -4,7 +4,7 @@ A futuristic, intelligent symptom-tracking and disease prediction web applicatio
 
 ![SymptoTrack AI](https://img.shields.io/badge/SymptoTrack-AI-blue?style=for-the-badge)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
 
 ## ✨ Overview
@@ -33,6 +33,7 @@ Symptotrack AI/
 ├── symptotrack_project/     # Django Project Settings & Configuration
 ├── templates/chatbot/       # HTML Templates for UI
 ├── db.sqlite3               # SQLite Database
+├── requirements.txt         # Project Dependencies
 ├── manage.py                # Django Management Script
 └── README.md                # Project Documentation
 ```
@@ -40,6 +41,9 @@ Symptotrack AI/
 ## 🛠️ Installation & Setup
 
 Follow these steps to run the application locally on your machine.
+
+### Prerequisites
+- **Python 3.14+** is required.
 
 ### 1. Clone the repository
 ```bash
