@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-import google.generativeai as genai
+from groq import Groq
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -88,22 +88,34 @@ def is_valid_symptom_query(query: str, symptom_vocabulary: set[str]) -> tuple[bo
 
 
 def predict_disease(query: str) -> tuple[bool, str, str]:
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = os.environ.get("GROQ_API_KEY")
     if api_key and api_key.strip() != "your_api_key_here":
         try:
-            genai.configure(api_key=api_key)
-            model = genai.GenerativeModel('gemini-2.5-flash')
-            prompt = (
-                f"You are a helpful medical assistant AI. A user is describing their symptoms: '{query}'.\n"
-                "First, analyze these symptoms. Then, provide a likely predicted condition or a few possibilities. "
-                "Keep your response concise, empathetic, and informative.\n\n"
-                "At the end of your response, ALWAYS include a disclaimer stating that this is not a medical diagnosis and that they should confirm with a doctor. "
+            client = Groq(api_key=api_key)
+            system_prompt = (
+                "You are SymptoTrack AI, a strictly medical assistant. Your sole purpose is to analyze symptoms "
+                "and suggest potential medical conditions.\n"
+                "STRICT GUARDRAILS:\n"
+                "1. If the user's query is NOT about health, symptoms, medicine, or medical conditions, you MUST "
+                "politely refuse to answer and state that you are a medical assistant only.\n"
+                "2. Keep your response concise, empathetic, and informative.\n"
+                "3. You must ALWAYS append this exact disclaimer at the end of every medical response: "
+                "'Disclaimer: This is not a medical diagnosis. Please consult a doctor.'"
             )
-            response = model.generate_content(prompt)
-            if response.text:
-                return True, response.text, "AI Predicted Condition"
+            chat_completion = client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": query}
+                ],
+                model="llama-3.3-70b-versatile",
+                temperature=0.2,
+                max_tokens=300,
+            )
+            response_text = chat_completion.choices[0].message.content
+            if response_text:
+                return True, response_text, "AI Predicted Condition"
         except Exception as e:
-            print(f"Gemini API Error: {e}")
+            print(f"Groq API Error: {e}")
             pass
 
     model_data = train_or_load_model()
