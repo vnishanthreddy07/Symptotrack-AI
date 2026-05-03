@@ -1,0 +1,21 @@
+label,text
+Common Cold,cough sore throat runny nose sneezing mild fever
+Common Cold,sneezing stuffy nose cough and throat irritation
+Flu,high fever body pain headache chills dry cough fatigue
+Flu,fever weakness muscle pain cough and chills
+Migraine,headache nausea sensitivity to light vomiting
+Migraine,throbbing headache nausea and visual disturbance
+Food Poisoning,vomiting diarrhea stomach cramps nausea fever
+Food Poisoning,nausea loose motions stomach pain and vomiting
+Gastritis,upper abdominal pain bloating nausea acid reflux
+Gastritis,stomach burning indigestion nausea and belching
+COVID-19,fever dry cough tiredness loss of taste sore throat
+COVID-19,cough fever body pain loss of smell fatigue
+Allergy,sneezing itchy eyes runny nose skin rash
+Allergy,itching watery eyes sneezing and nasal congestion
+Bronchitis,chest discomfort cough mucus fatigue shortness of breath
+Bronchitis,persistent cough mild fever wheezing and chest tightness
+Dengue,high fever severe headache joint pain rash nausea
+Dengue,fever body ache eye pain rash and weakness
+Typhoid,fever abdominal pain weakness constipation headache
+Typhoid,prolonged fever fatigue stomach pain and loss of appetite
